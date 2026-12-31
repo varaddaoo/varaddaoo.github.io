@@ -1,0 +1,93 @@
+cv:
+  name: Varad Daoo
+  label: Postdoctoral Researcher
+  email: varaddaoo20@iitk.ac.in # TODO: replace with your DTU email when you have it
+  location: Kgs. Lyngby, Denmark
+  image: ""
+  summary: Postdoctoral researcher at the Technical University of Denmark (DTU), specializing in computational molecular design, molecular simulation and machine learning for advanced materials, with a focus on nanoporous materials and mixed-matrix membranes for gas separation.
+
+  sections:
+    Experience:
+      - company: Technical University of Denmark (DTU)
+        position: Postdoctoral Researcher
+        location: Kgs. Lyngby, Denmark
+        start_date: 2027-01
+        end_date: present
+        url: https://www.cere.dtu.dk/
+        summary: Center for Energy Resources Engineering (CERE), Department of Chemical and Biochemical Engineering
+        highlights:
+          - "Advisor: Prof. Ioannis G. Economou"
+          - "Project: Molecular Design of Novel Materials for Sustainable Technologies (MoDeST) - computational design of mixed-matrix membranes for CO2 capture"
+
+      - company: Indian Institute of Technology Kanpur
+        position: FARE Postdoctoral Fellow
+        url: https://iitk.ac.in/doaa/
+        location: Kanpur, India
+        start_date: 2026-03
+        end_date: 2026-12
+        highlights:
+          - "Advisor: Prof. Jayant K. Singh"
+
+      - company: Reliance Industries Limited
+        position: Graduate Engineer Trainee
+        location: Jamnagar, India
+        start_date: 2019
+        end_date: 2020
+
+    Education:
+      - institution: Indian Institute of Technology Kanpur
+        location: Kanpur, India
+        url: https://www.iitk.ac.in/che/
+        area: Chemical Engineering
+        studyType: Ph.D.
+        start_date: 2020-08
+        end_date: 2026-02
+        highlights:
+          - "Thesis: Data Driven Discovery of Metal Organic Frameworks for Gas Separation Application"
+          - "Advisor: Prof. Jayant K. Singh, Digital Molecular Innovation (DMI) Lab"
+          - "Prime Minister's Research Fellow"
+
+      - institution: Visvesvaraya National Institute of Technology, Nagpur
+        location: Nagpur, India
+        area: Chemical Engineering
+        studyType: B.Tech.
+        start_date: 2015-08
+        end_date: 2019-07
+
+    Awards:
+      - title: International Travel Support Award
+        awarder: Anusandhan National Research Foundation (ANRF), Government of India
+        date: 2024-07
+        url: https://anrfonline.in/ANRF/its
+
+      - title: Best Poster Award, MD@60 (JNCASR-CECAM Conference)
+        awarder: JNCASR, Bengaluru
+        date: 2024-02
+        url: https://www.cecam.org/workshop-details/jncasr-cecam-conference-md-at-60-1263
+
+      - title: Best Poster Award, MSAAP Conference
+        awarder: IIT Bombay
+        date: 2023-06
+
+      - title: Prime Minister's Research Fellowship (PMRF)
+        awarder: Ministry of Education, Government of India
+        date: 2022-10
+        url: https://www.pmrf.in
+
+      - title: All India Rank 299, GATE 2020 (Chemical Engineering)
+        awarder: Graduate Aptitude Test in Engineering
+        date: 2020
+
+    Skills:
+      - name: Programming and scripting
+        icon: fa-solid fa-code
+        keywords: "Python (advanced), Bash, MATLAB, Julia"
+      - name: Simulation software
+        icon: fa-solid fa-atom
+        keywords: "RASPA (advanced), GROMACS, LAMMPS, VESTA, VMD"
+      - name: Methods
+        icon: fa-solid fa-flask
+        keywords: "Grand canonical Monte Carlo (GCMC), molecular dynamics, machine learning and active learning"
+      - name: AI / ML
+        icon: fa-solid fa-chart-line
+        keywords: "Active learning, surrogate modelling, deep-learning-based potential development, matrix factorization (GLRM)"
