@@ -1,0 +1,36 @@
+{%- comment -%}
+  Visitor map and view counter from mapmyvisitors.com.
+  Renders nothing until `visitor_map.id` is set in _config.yml.
+
+  The widget lives in its own small page (/visitor-map/, see
+  _pages/visitor_map.html) shown here in an iframe. That is deliberate: the
+  widget runs eval(), which the site's Content Security Policy blocks, so placed
+  directly in a page it stays on "Loading data..." for ever. The iframe page has
+  no such policy, and the rest of the site keeps its strict one.
+
+  The script below picks the light or dark colour scheme and reloads the map
+  when the theme toggle is used.
+{%- endcomment -%}
+{%- assign vm = site.visitor_map -%}
+{%- if vm.id and vm.id != '' -%}
+  {%- unless vm.home_only and page.url != '/' -%}
+    <div class="container visitor-map">
+      <iframe id="visitor-map-frame" title="Map of visitors to this site" width="300" height="170" scrolling="no"></iframe>
+    </div>
+    <script>
+      (function () {
+        var frame = document.getElementById("visitor-map-frame");
+        var base = "{{ '/visitor-map/' | relative_url }}";
+        var current = null;
+        function apply() {
+          var theme = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+          if (theme === current) return;
+          current = theme;
+          frame.src = base + "?theme=" + theme;
+        }
+        apply();
+        new MutationObserver(apply).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+      })();
+    </script>
+  {%- endunless -%}
+{%- endif -%}

@@ -92,3 +92,15 @@ body {
     font-size: 0.85rem;
   }
 }
+
+// Visitor map (mapmyvisitors.com) at the bottom of the page, above the fixed footer
+.visitor-map {
+  margin-top: 2.5rem;
+  margin-bottom: 1rem;
+  text-align: center;
+
+  iframe {
+    border: 0;
+    max-width: 100%;
+  }
+}

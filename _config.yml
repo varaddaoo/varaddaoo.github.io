@@ -127,6 +127,27 @@ analytics:
   cloudflare: # your Cloudflare Web Analytics beacon token (32 hex characters)
 enable_simple_analytics: false # Simple Analytics identifies a site by its domain, so it has no ID to set above
 
+# Visitor map and total view counter (https://mapmyvisitors.com), drawn at the
+# bottom of the page. Leave `id` empty to switch it off. `id` is the value that
+# follows `d=` in the snippet mapmyvisitors.com gives you.
+# Colours are 6-digit hex without the #, one set per site theme; `ocean` is set
+# to the page background of each theme so the map blends in.
+visitor_map:
+  id: VX4IzBmaKqnWVfQGACnDv7zP_beBhMLqwV5lFd6BJB0
+  home_only: false # true: show (and count) on the home page only; false: every page
+  light:
+    ocean: "ffffff"
+    land: "c9ced6"
+    text: "333333"
+    past: "0b6bcb" # past visitors
+    recent: "ff5353" # recent visitors
+  dark:
+    ocean: "1c1c1d"
+    land: "55555a"
+    text: "e8e8e8"
+    past: "2698ba"
+    recent: "ff5353"
+
 # For Google Search Console, see https://support.google.com/webmasters/answer/9008080?hl=en#meta_tag_verification&zippy=%2Chtml-tag
 google_site_verification: # your google-site-verification ID (Google Search Console)
 bing_site_verification: # out your bing-site-verification ID (Bing Webmaster)

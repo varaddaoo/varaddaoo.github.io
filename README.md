@@ -13,6 +13,7 @@ Built with [Jekyll](https://jekyllrb.com/) and the [al-folio](https://github.com
 | News items                | one file per item in `_news/`                 |
 | Email, Scholar, GitHub…   | `_data/socials.yml`                           |
 | Site name, URL            | `_config.yml`                                 |
+| Visitor map and counter   | `visitor_map:` in `_config.yml`               |
 
 Search for `TODO` to find everything that still needs filling in.
 

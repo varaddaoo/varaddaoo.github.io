@@ -1,0 +1,59 @@
+---
+layout: null
+permalink: /visitor-map/
+sitemap: false
+---
+{%- comment -%}
+  Standalone page holding the mapmyvisitors.com widget. It is only ever shown
+  inside the iframe written by _includes/visitor_map.liquid; see the note there.
+  It must not carry the site's Content Security Policy.
+{%- endcomment -%}
+{%- assign vm = site.visitor_map -%}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="robots" content="noindex">
+    <title>Visitor map</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+        background: transparent;
+      }
+    </style>
+  </head>
+  <body>
+    {%- if vm.id and vm.id != '' %}
+    <script>
+      (function () {
+        var schemes = {
+          light: {{ vm.light | jsonify }} || {},
+          dark: {{ vm.dark | jsonify }} || {}
+        };
+        var dark = /[?&]theme=dark\b/.test(location.search);
+        var c = dark ? schemes.dark : schemes.light;
+        var fallback = dark
+          ? { ocean: "1c1c1d", land: "55555a", text: "e8e8e8", past: "2698ba", recent: "ff5353" }
+          : { ocean: "ffffff", land: "c9ced6", text: "333333", past: "0b6bcb", recent: "ff5353" };
+        function hex(name) {
+          var v = String(c[name] || fallback[name]).replace(/[^0-9a-fA-F]/g, "");
+          return v || fallback[name];
+        }
+        document.body.style.background = "#" + hex("ocean");
+        // Parameter names are the widget's own: cl = land, co = ocean, ct = text,
+        // cmo = past visitors, cmn = recent visitors, t=tt = show total pageviews.
+        var src =
+          "//mapmyvisitors.com/map.js?d={{ vm.id | url_encode }}&w=a&t=tt" +
+          "&co=" + hex("ocean") + "&cl=" + hex("land") + "&ct=" + hex("text") +
+          "&cmo=" + hex("past") + "&cmn=" + hex("recent");
+        // document.write keeps the script synchronous: the widget draws itself
+        // right after its own tag and looks that tag up by this id.
+        document.write('<script type="text/javascript" id="mapmyvisitors" src="' + src + '"><\/script>');
+      })();
+    </script>
+    {%- endif %}
+  </body>
+</html>
